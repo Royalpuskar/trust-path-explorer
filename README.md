@@ -23,17 +23,21 @@ A direct-only inventory derived from the queried root edges contains parser and 
 
 ## Alternate graph fixture
 
-The second synthetic graph (`fixtures/alternate.cypher`) adds a cycle, two distinct paths to codec and a disconnected component pair. It preserves every raw query row but deduplicates identical evidence ID/verdict pairs in summaries, so repeated paths do not multiply the same evidence. Conflicting verdicts stay visible. Run `python -c "from explore import explore; from report_html import render; print(render(explore('alternate')))" > alternate-report.html` to generate its report. The new integration test verifies minimum depth, repeated-path evidence, conflicts and unreachable components against the installed Relate engine; fresh CI is required.
+The second synthetic graph (`fixtures/alternate.cypher`) adds a cycle, two distinct paths to codec and a disconnected component pair. It preserves every raw query row but deduplicates identical evidence ID/verdict pairs in summaries, so repeated paths do not multiply the same evidence. Conflicting verdicts stay visible. Run `python -c "from explore import explore; from report_html import render; print(render(explore('alternate')))" > alternate-report.html` to generate its report. The new integration test verifies minimum depth, repeated-path evidence, conflicts and unreachable components against the installed Relate engine; the five-test candidate passed CI at fbb2e87b.
 
 ## Implementation milestones
 - [x] Confirm official Relate installation/API and pin its version.
 - [x] Implement actual Relate graph ingestion and queries, with reproducible seed dataset.
 - [x] Compare graph findings against a flat baseline on a fixed fixture (CI at 7285f5f).
 - [ ] Build a distinct graph exploration interface with accessible text alternatives.
-- [ ] Validate disconnected paths, cycles, conflicting assertions and missing evidence.
+- [x] Validate disconnected paths, cycles, conflicting assertions and missing evidence on synthetic fixtures (five tests passed).
 - [ ] Add setup, tests, license, demo and AI-use statement.
 - [ ] Add required GitHub topic `relate` through repository settings.
 
 Status: four integration tests passed at revision `7285f5f` ([CI](https://github.com/Royalpuskar/trust-path-explorer/actions/runs/45022899521)); alternate fixture and a fifth integration test added. Fresh CI, browser visual validation and deployment remain pending. AI-assisted planning; significant AI use must be disclosed in submission. No contest registration or submission claimed.
 
 Copyright 2026 Royalpuskar.
+
+## Devpost submission
+
+See [submission draft and genuine demo checklist](DEVPOST_SUBMISSION.md), including the required `relate` GitHub topic. No official submission has been verified.
