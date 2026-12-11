@@ -5,6 +5,14 @@ Trace software trust claims across dependency, evidence and reviewer relationshi
 ## Competition and scope
 Independent new project for [Relate by Neo4j](https://relate.devpost.com/rules). Started November 21, 2026. Proposed architecture: Relate-backed graph, deterministic multi-hop traversal and an interactive provenance map. The synthetic data will contain artifacts, components, attestations and evidence records; no real credentials, personal data or publisher-authentication claims.
 
+## How it uses Relate (Devpost additional info)
+
+**Mode: In memory.** `explore.py` opens an actual embedded Relate database using `relate.connect(":memory:")`, loads a synthetic graph from `seed.cypher` (or the optional `fixtures/alternate.cypher`), then runs the Cypher queries in `queries/`. The database is discarded when the process ends.
+
+**Persistent store:** None is created in this mode. `seed.cypher` is the **reproducible input fixture**, not a persisted database file. Judges can replay the fixture using the commands below and view the generated HTML report. This design makes each run reproducible and avoids saving private data; it is not intended to retain user changes across sessions.
+
+The tested implementation currently lives on the public `hackathon/relate-runtime` branch, not the repository's default `main` branch. Reviewers should check out that branch until the pull request is reviewed and merged.
+
 ## First graph fixture
 
 `seed.cypher` defines a synthetic dependency graph; `queries/dependency-paths.cypher` traces bounded dependency paths and the attached evidence. `docs/expected-results.md` specifies the four expected rows. The four-row fixture was verified on the real Relate 1.1.0 engine in [CI run 45004926519](https://github.com/Royalpuskar/trust-path-explorer/actions/runs/45004926519/job/137154262805) at revision `1cedf3a308b160e79d56a05ac8ee6718f98fe72f`. Later revisions require fresh tests.
